@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MKS FixIt</title>
+<meta name="claude:search" content="MKS FixIt is a school maintenance reporting website for Modern Knowledge Schools in Bahrain. Students and teachers report broken or damaged things, track progress, and an admin dashboard updates report status. Navy and white, clean, similar to a help-desk or ticketing tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f3f5f8;--text:#14213d;--muted:#5b6679;--navy:#13294b;--on-navy:#fff;--accent:#e3eefb;--accent-text:#13294b;--line:#dde3ec;
+--p-bg:#fdf1d8;--p-fg:#7a5410;--i-bg:#dbe8fb;--i-fg:#1a4a96;--r-bg:#dcf2e4;--r-fg:#1d6a3c;--danger:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--soft:#16213a;--text:#e8edf6;--muted:#9aa7bd;--navy:#8fb8f5;--on-navy:#0e1626;--accent:#1b2d52;--accent-text:#cfe1fb;--line:#2a3a5c;--p-bg:#3a2f12;--p-fg:#f0cf85;--i-bg:#1b2d52;--i-fg:#a9c9f8;--r-bg:#16341f;--r-fg:#8fd6a8;--danger:#f2958f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--soft:#16213a;--text:#e8edf6;--muted:#9aa7bd;--navy:#8fb8f5;--on-navy:#0e1626;--accent:#1b2d52;--accent-text:#cfe1fb;--line:#2a3a5c;--p-bg:#3a2f12;--p-fg:#f0cf85;--i-bg:#1b2d52;--i-fg:#a9c9f8;--r-bg:#16341f;--r-fg:#8fd6a8;--danger:#f2958f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;color:var(--text)}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:700}h3{font-size:1.05rem;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--text)}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--on-navy);display:grid;place-items:center}
+nav{display:flex;gap:4px}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted)}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--accent);color:var(--accent-text)}
+.menu{display:none;background:var(--soft);border:0;border-radius:10px;width:42px;height:42px;color:var(--text);cursor:pointer}
+@media (max-width:760px){.menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 20px}nav.open{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:var(--on-navy);text-decoration:none}
+.btn.alt{background:var(--accent);color:var(--accent-text)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
+.btn.sm{padding:7px 14px;font-size:.85rem;border-radius:10px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,.menu:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+section.view{display:none;padding:44px 0 72px}section.view.show{display:block}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.soft{background:var(--soft);border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:0 0 28px}
+.stat{background:var(--soft);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:2rem;line-height:1.1}.stat span{color:var(--muted);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.step i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-text);font-weight:800;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+textarea{min-height:120px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.hint{color:var(--muted);font-size:.85rem;margin-top:4px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.list{display:grid;gap:12px}
+.rep{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.rep:hover{border-color:var(--navy)}
+.rep .id{font-weight:700;color:var(--muted);font-size:.85rem}
+.rep .meta{grid-column:1/-1;color:var(--muted);font-size:.88rem}
+@media (max-width:620px){.rep{grid-template-columns:1fr auto}.rep .id{grid-column:1/-1}}
+.badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.s-Pending{background:var(--p-bg);color:var(--p-fg)}.s-In-Progress{background:var(--i-bg);color:var(--i-fg)}.s-Resolved{background:var(--r-bg);color:var(--r-fg)}
+.empty{text-align:center;color:var(--muted);padding:36px 12px}
+.ok{background:var(--r-bg);color:var(--r-fg);border-radius:16px;padding:20px;margin-bottom:20px}
+.err{color:var(--danger);font-size:.88rem;margin-top:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:middle}
+th{background:var(--soft);font-weight:700}tr:last-child td{border-bottom:0}
+td select{padding:6px 10px;border-radius:10px;width:auto}
+.acts{display:flex;gap:8px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--text);max-width:520px;width:calc(100% - 32px);padding:24px}
+dialog::backdrop{background:rgba(10,20,40,.55)}
+dialog img{max-width:100%;border-radius:12px;margin:8px 0}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:14px 0}dt{color:var(--muted);font-weight:600}dd{margin:0}
+.note{background:var(--accent);color:var(--accent-text);border-radius:12px;padding:12px 16px;font-size:.9rem;margin-bottom:20px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--on-navy);padding:10px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>MKS FixIt</a>
+  <button class="menu" id="menuBtn" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav"><a href="#home" data-v="home">Home</a><a href="#report" data-v="report">Report an issue</a><a href="#track" data-v="track">Track reports</a><a href="#about" data-v="about">About</a><a href="#admin" data-v="admin">Admin</a></nav>
+</div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>See something broken? Report it in under a minute.</h1>
+      <p>MKS FixIt helps students and teachers at Modern Knowledge Schools tell the maintenance team about problems around campus, then follow each one until it’s fixed.</p>
+      <a class="btn" href="#report">Report an issue</a> <a class="btn alt" href="#track">Track reports</a>
+    </div>
+    <div class="card soft"><h3>School-wide status</h3><div class="stats" id="homeStats" style="margin:12px 0 0"></div></div>
+  </div>
+  <h2 style="margin-top:56px">How it works</h2>
+  <div class="steps">
+    <div class="card step"><i>1</i><h3>Report</h3><p>Describe the problem, pick a category and location, and add a photo if you have one.</p></div>
+    <div class="card step"><i>2</i><h3>Review</h3><p>Your report gets a unique ID and appears as Pending. Administrators review it and start the repair.</p></div>
+    <div class="card step"><i>3</i><h3>Resolve</h3><p>Follow the status on the Track page: Pending, In Progress, then Resolved.</p></div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="view" id="v-report">
+  <h2>Report an issue</h2>
+  <p>No name or personal details needed. Just tell us what needs fixing.</p>
+  <div id="success" class="ok" hidden></div>
+  <form id="repForm" class="card" novalidate>
+    <div class="field"><label for="f-title">Issue title</label><input id="f-title" maxlength="80" placeholder="e.g. Projector won’t turn on"><div class="err" id="e-title"></div></div>
+    <div class="grid2">
+      <div class="field"><label for="f-cat">Category</label><select id="f-cat"></select><div class="err" id="e-cat"></div></div>
+      <div class="field"><label for="f-loc">Location</label><select id="f-loc"></select><div class="err" id="e-loc"></div></div>
+    </div>
+    <div class="field"><label for="f-desc">Description</label><textarea id="f-desc" maxlength="600" placeholder="What’s wrong, and where exactly? (e.g. room number, floor)"></textarea><div class="err" id="e-desc"></div></div>
+    <div class="field"><label for="f-photo">Photo (optional)</label><input id="f-photo" type="file" accept="image/*"><div class="hint">Photos are shrunk and saved in this browser only.</div></div>
+    <button class="btn" type="submit">Submit report</button>
+  </form>
+</section>
+
+<!-- TRACK -->
+<section class="view" id="v-track">
+  <h2>Track reports</h2>
+  <p>Select any report to see its full details.</p>
+  <div class="filters" id="trackFilters"></div>
+  <div class="hint" id="trackCount"></div>
+  <div class="list" id="trackList"></div>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="v-admin">
+  <div id="adminLogin" style="max-width:420px">
+    <h2>Administrator sign in</h2>
+    <div class="note">Prototype only. This sign in is simulated and is not secure. The demo PIN is <b>1234</b>.</div>
+    <form id="loginForm" class="card" novalidate>
+      <div class="field"><label for="pin">Admin PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><div class="err" id="e-pin"></div></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </div>
+  <div id="adminPanel" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Admin dashboard</h2><span><button class="btn alt sm" id="resetBtn">Reset sample data</button> <button class="btn alt sm" id="logoutBtn">Sign out</button></span></div>
+    <div class="stats" id="adminStats" style="margin-top:20px"></div>
+    <div class="filters" id="adminFilters"></div>
+    <div class="tbl"><table><thead><tr><th>ID</th><th>Issue</th><th>Category</th><th>Location</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminBody"></tbody></table></div>
+    <div class="empty" id="adminEmpty" hidden>No reports match these filters.</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+  <h2>About MKS FixIt</h2>
+  <p>MKS FixIt is a maintenance reporting website for Modern Knowledge Schools in Bahrain. It lets students and teachers report broken or unsafe things around campus, such as a faulty air conditioner, a flickering light, or a damaged chair, and follow each report until it’s resolved.</p>
+  <h3>Why it was created</h3>
+  <p>Right now, maintenance problems can be hard to report and even harder to follow up on. People aren’t sure who to tell, and they rarely find out whether anything happened. FixIt gives every problem a single place to live.</p>
+  <h3>How it helps</h3>
+  <p>Reports arrive with a clear category and location, so administrators can sort and prioritise them. Everyone can see the status of every report, which reduces duplicates and builds trust that issues are being handled.</p>
+  <div class="note">This is a student prototype built for an AP Computer Science Principles project. Reports are stored in your own browser, not on a school server.</div>
+</section>
+</main>
+
+<footer><div class="wrap">MKS FixIt · Modern Knowledge Schools, Bahrain · Student prototype</div></footer>
+
+<dialog id="dlg"><div id="dlgBody"></div><div class="acts" id="dlgActs" style="margin-top:16px"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ DATA ============ */
+const CATEGORIES=["Air Conditioning","Electrical and Lighting","Broken Desks and Chairs","Classroom Equipment","Bathroom Maintenance","Water Fountains","Cleanliness","Other"];
+const LOCATIONS=["Classrooms","Hallways","Bathrooms","Outdoor Areas","Cafeteria","Gymnasium","Other"];
+const STATUSES=["Pending","In Progress","Resolved"];
+const KEY="mksfixit.reports.v1";
+const ADMIN_PIN="1234"; // simulated, NOT secure
+
+/* >>> LIST / COLLECTION (AP CSP requirement): `reports` holds every maintenance report as an object <<< */
+let reports=[];
+let isAdmin=false;
+
+function daysAgo(n){const d=new Date();d.setDate(d.getDate()-n);return d.toISOString()}
+function sampleReports(){
+  return [
+    {id:"FIX-1001",title:"Air conditioner dripping water",category:"Air Conditioning",location:"Classrooms",description:"The AC unit above the back row drips onto desks. Room 204, second floor.",date:daysAgo(9),photo:"",status:"Resolved"},
+    {id:"FIX-1002",title:"Flickering ceiling lights",category:"Electrical and Lighting",location:"Hallways",description:"Two lights flicker constantly near the science labs.",date:daysAgo(7),photo:"",status:"In Progress"},
+    {id:"FIX-1003",title:"Broken chair leg",category:"Broken Desks and Chairs",location:"Classrooms",description:"A chair in Room 112 has a loose leg and is unsafe to sit on.",date:daysAgo(6),photo:"",status:"Resolved"},
+    {id:"FIX-1004",title:"Projector will not turn on",category:"Classroom Equipment",location:"Classrooms",description:"The projector in Room 305 shows no power light.",date:daysAgo(4),photo:"",status:"In Progress"},
+    {id:"FIX-1005",title:"Water fountain has no pressure",category:"Water Fountains",location:"Hallways",description:"The fountain by the library entrance barely works.",date:daysAgo(3),photo:"",status:"Pending"},
+    {id:"FIX-1006",title:"Bathroom sink leaking",category:"Bathroom Maintenance",location:"Bathrooms",description:"The middle sink leaks and the floor is wet. First floor, near the gym.",date:daysAgo(2),photo:"",status:"Pending"},
+    {id:"FIX-1007",title:"Tables sticky after lunch",category:"Cleanliness",location:"Cafeteria",description:"Several tables were not cleaned and are sticky.",date:daysAgo(1),photo:"",status:"Pending"},
+    {id:"FIX-1008",title:"Gym door will not close",category:"Other",location:"Gymnasium",description:"The side door stays open and lets dust and heat in.",date:daysAgo(0),photo:"",status:"Pending"}
+  ];
+}
+function saveReports(){try{localStorage.setItem(KEY,JSON.stringify(reports))}catch(e){toast("Could not save. Browser storage may be full or blocked.")}}
+function loadReports(){
+  try{const raw=localStorage.getItem(KEY);if(raw){const a=JSON.parse(raw);if(Array.isArray(a)){reports=a;return}}}catch(e){}
+  reports=sampleReports();saveReports();
+}
+
+/* ============ PROCEDURES ============ */
+/* >>> PARAMETERIZED PROCEDURE (AP CSP requirement) <<<
+   filterReports takes 5 parameters and returns a NEW list containing only the
+   reports that match the chosen status, category, location and search text.
+   It is used by both the Track page and the Admin dashboard. */
+function filterReports(list,status,category,location,query){
+  const result=[];
+  const q=(query||"").trim().toLowerCase();
+  for(const r of list){
+    if(status!=="All"&&r.status!==status)continue;
+    if(category!=="All"&&r.category!==category)continue;
+    if(location!=="All"&&r.location!==location)continue;
+    if(q&&!(r.title+" "+r.description+" "+r.id).toLowerCase().includes(q))continue;
+    result.push(r);
+  }
+  return result;
+}
+function countByStatus(list,status){return list.filter(r=>r.status===status).length}
+function nextId(){const nums=reports.map(r=>parseInt(r.id.split("-")[1],10)||1000);return "FIX-"+(Math.max(1000,...nums)+1)}
+
+/* ============ HELPERS ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const badge=s=>`<span class="badge s-${s.replace(" ","-")}">${s}</span>`;
+const fmt=iso=>new Date(iso).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+const opts=(arr,all)=>(all?`<option value="All">${all}</option>`:`<option value="">Choose…</option>`)+arr.map(a=>`<option>${esc(a)}</option>`).join("");
+
+function statsHTML(){
+  const n=reports.length;
+  const items=[["Total",n],["Pending",countByStatus(reports,"Pending")],["In Progress",countByStatus(reports,"In Progress")],["Resolved",countByStatus(reports,"Resolved")]];
+  return items.map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+/* ============ RENDER ============ */
+function filterBar(prefix,withSearch,onChange){
+  $(prefix).innerHTML=
+   (withSearch?`<input type="search" id="${prefix}-q" placeholder="Search reports" aria-label="Search reports">`:"")+
+   `<select id="${prefix}-s" aria-label="Status">${opts(STATUSES,"All statuses")}</select>
+    <select id="${prefix}-c" aria-label="Category">${opts(CATEGORIES,"All categories")}</select>
+    <select id="${prefix}-l" aria-label="Location">${opts(LOCATIONS,"All locations")}</select>`;
+  $(prefix).querySelectorAll("input,select").forEach(el=>el.addEventListener("input",onChange));
+}
+function readFilters(prefix){
+  const q=$(prefix+"-q");
+  return filterReports(reports,$(prefix+"-s").value,$(prefix+"-c").value,$(prefix+"-l").value,q?q.value:"");
+}
+function sorted(list){return list.slice().sort((a,b)=>new Date(b.date)-new Date(a.date))}
+
+function renderTrack(){
+  const list=sorted(readFilters("trackFilters"));
+  $("trackCount").textContent=`Showing ${list.length} of ${reports.length} reports`;
+  $("trackList").innerHTML=list.length?list.map(r=>`<button class="card rep" data-id="${esc(r.id)}"><span class="id">${esc(r.id)}</span><strong>${esc(r.title)}</strong>${badge(r.status)}<span class="meta">${esc(r.category)} · ${esc(r.location)} · ${fmt(r.date)}</span></button>`).join(""):`<div class="empty">No reports match these filters. Try clearing one.</div>`;
+}
+function renderAdmin(){
+  $("adminStats").innerHTML=statsHTML();
+  const list=sorted(readFilters("adminFilters"));
+  $("adminEmpty").hidden=list.length>0;
+  $("adminBody").innerHTML=list.map(r=>`<tr><td><b>${esc(r.id)}</b></td><td>${esc(r.title)}</td><td>${esc(r.category)}</td><td>${esc(r.location)}</td><td>${fmt(r.date)}</td>
+   <td><select data-status="${esc(r.id)}" aria-label="Status for ${esc(r.id)}">${STATUSES.map(s=>`<option${s===r.status?" selected":""}>${s}</option>`).join("")}</select></td>
+   <td class="acts"><button class="btn alt sm" data-view="${esc(r.id)}">View</button><button class="btn danger sm" data-del="${esc(r.id)}">Delete</button></td></tr>`).join("");
+}
+function refreshAll(){$("homeStats").innerHTML=statsHTML();renderTrack();if(isAdmin)renderAdmin()}
+
+/* ============ DETAILS DIALOG ============ */
+function openDetails(id,adminMode){
+  const r=reports.find(x=>x.id===id);if(!r)return;
+  $("dlgBody").innerHTML=`<h3>${esc(r.title)}</h3>${badge(r.status)}
+   <dl><dt>Report ID</dt><dd>${esc(r.id)}</dd><dt>Category</dt><dd>${esc(r.category)}</dd><dt>Location</dt><dd>${esc(r.location)}</dd><dt>Submitted</dt><dd>${fmt(r.date)}</dd><dt>Description</dt><dd>${esc(r.description)}</dd></dl>
+   ${r.photo?`<img src="${r.photo}" alt="Photo attached to ${esc(r.id)}">`:""}`;
+  $("dlgActs").innerHTML=`<button class="btn alt" id="dlgClose">Close</button>`+(adminMode?`<button class="btn danger" id="dlgDel">Delete report</button>`:"");
+  $("dlgClose").onclick=()=>$("dlg").close();
+  if(adminMode)$("dlgDel").onclick=()=>deleteReport(id,$("dlgDel"));
+  $("dlg").showModal();
+}
+function deleteReport(id,btn){
+  if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="Click again to confirm";return}
+  reports=reports.filter(r=>r.id!==id);saveReports();$("dlg").close();refreshAll();toast("Report "+id+" deleted");
+}
+
+/* ============ PHOTO ============ */
+function shrinkPhoto(file){
+  return new Promise(res=>{
+    if(!file)return res("");
+    const fr=new FileReader();
+    fr.onload=()=>{const img=new Image();img.onload=()=>{
+      const s=Math.min(1,700/Math.max(img.width,img.height));const c=document.createElement("canvas");
+      c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};
+      img.onerror=()=>res("");img.src=fr.result};
+    fr.onerror=()=>res("");fr.readAsDataURL(file);
+  });
+}
+
+/* ============ FORMS ============ */
+$("repForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const title=$("f-title").value.trim(),cat=$("f-cat").value,loc=$("f-loc").value,desc=$("f-desc").value.trim();
+  $("e-title").textContent=title?"":"Enter a short title for the issue.";
+  $("e-cat").textContent=cat?"":"Choose a category.";
+  $("e-loc").textContent=loc?"":"Choose a location.";
+  $("e-desc").textContent=desc.length>=10?"":"Add a description of at least 10 characters.";
+  if(!title||!cat||!loc||desc.length<10)return;
+  const photo=await shrinkPhoto($("f-photo").files[0]);
+  const report={id:nextId(),title,category:cat,location:loc,description:desc,date:new Date().toISOString(),photo,status:"Pending"};
+  reports.push(report);saveReports();refreshAll();
+  e.target.reset();
+  const s=$("success");s.hidden=false;
+  s.innerHTML=`<b>Report submitted.</b> Your report ID is <b>${report.id}</b>. Its status is Pending. <a href="#track">View it on the Track page</a>.`;
+  s.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if($("pin").value===ADMIN_PIN){isAdmin=true;$("pin").value="";$("e-pin").textContent="";showAdmin()}
+  else $("e-pin").textContent="Incorrect PIN. Try again.";
+});
+function showAdmin(){$("adminLogin").hidden=isAdmin;$("adminPanel").hidden=!isAdmin;if(isAdmin)renderAdmin()}
+$("logoutBtn").onclick=()=>{isAdmin=false;showAdmin()};
+$("resetBtn").onclick=e=>{
+  const b=e.currentTarget;
+  if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Click again to confirm";setTimeout(()=>{b.dataset.sure="";b.textContent="Reset sample data"},3000);return}
+  reports=sampleReports();saveReports();refreshAll();b.dataset.sure="";b.textContent="Reset sample data";toast("Sample data restored");
+};
+$("adminBody").addEventListener("change",e=>{
+  const id=e.target.dataset.status;if(!id)return;
+  const r=reports.find(x=>x.id===id);r.status=e.target.value;saveReports();refreshAll();toast(id+" is now "+r.status);
+});
+$("adminBody").addEventListener("click",e=>{
+  const v=e.target.dataset.view,d=e.target.dataset.del;
+  if(v)openDetails(v,true);
+  if(d){if(e.target.dataset.sure!=="1"){e.target.dataset.sure="1";e.target.textContent="Confirm?";return}deleteReport(d,e.target)}
+});
+$("trackList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openDetails(b.dataset.id,false)});
+
+/* ============ ROUTER ============ */
+const VIEWS=["home","report","track","admin","about"];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  VIEWS.forEach(n=>$("v-"+n).classList.toggle("show",n===v));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+  $("nav").classList.remove("open");
+  if(v==="admin")showAdmin();
+  if(v!=="report")$("success").hidden=true;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+$("menuBtn").onclick=()=>$("nav").classList.toggle("open");
+
+/* ============ START ============ */
+loadReports();
+$("f-cat").innerHTML=opts(CATEGORIES);$("f-loc").innerHTML=opts(LOCATIONS);
+filterBar("trackFilters",false,renderTrack);
+filterBar("adminFilters",true,renderAdmin);
+refreshAll();route();
+</script>
+</body>
+</html>
